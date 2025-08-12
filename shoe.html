@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Best Shoe Online</title>
+
+  <!-- Basic styling -->
+  <style>
+    :root{
+      --bg:#f7f8fb;
+      --card:#ffffff;
+      --accent:#ff6f61;
+      --muted:#6b7280;
+      --maxw:1100px;
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, Arial, sans-serif;
+      background:var(--bg);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    header{
+      background:linear-gradient(90deg, rgba(255,111,97,0.08), rgba(255,111,97,0.02));
+      padding:18px 16px;
+      position:sticky;
+      top:0;
+      z-index:20;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+    }
+    .container{
+      max-width:var(--maxw);
+      margin:0 auto;
+      display:flex;
+      gap:16px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:44px;
+      height:44px;
+      border-radius:10px;
+      background:var(--accent);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      font-size:18px;
+      box-shadow: 0 6px 18px rgba(255,111,97,0.18);
+    }
+    nav{display:flex; gap:12px; align-items:center;}
+    nav a{
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+      padding:8px 12px;
+      border-radius:8px;
+    }
+    nav a:hover{background:rgba(0,0,0,0.04); color:#111}
+
+    .search {
+      margin-left:12px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      background:white;
+      border-radius:999px;
+      padding:6px 10px;
+      box-shadow: 0 6px 18px rgba(2,6,23,0.04);
+      min-width:260px;
+    }
+    .search input{
+      border:0; outline:0; font-size:14px; flex:1; padding:6px;
+    }
+
+    main{max-width:var(--maxw); margin:28px auto; padding:0 16px;}
+    .hero{
+      display:flex;
+      gap:20px;
+      align-items:center;
+      justify-content:space-between;
+      background:linear-gradient(180deg, rgba(255,255,255,0.5), rgba(255,255,255,0.6));
+      padding:28px;
+      border-radius:14px;
+      margin-bottom:18px;
+    }
+    .hero-text h1{margin:0 0 10px 0; font-size:28px;}
+    .hero-text p{margin:0; color:var(--muted)}
+    .cta{
+      margin-top:14px;
+      display:inline-block;
+      background:var(--accent);
+      color:white;
+      padding:10px 16px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:700;
+    }
+
+    /* Products grid */
+    .toolbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin:18px 0;
+      gap:12px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+    }
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:12px;
+      box-shadow: 0 8px 18px rgba(9,30,66,0.04);
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      transition:transform .15s ease, box-shadow .15s ease;
+    }
+    .card:hover{transform:translateY(-6px); box-shadow: 0 18px 40px rgba(9,30,66,0.06)}
+    .thumb{
+      width:100%;
+      border-radius:10px;
+      height:160px;
+      background-size:cover;
+      background-position:center;
+    }
+    .meta{display:flex; justify-content:space-between; align-items:center}
+    .title{font-weight:700}
+    .price{font-weight:900; color:var(--accent)}
+    .desc{color:var(--muted); font-size:13px}
+    .actions{display:flex; gap:8px; margin-top:auto}
+    .btn{
+      padding:8px 10px;
+      border-radius:8px;
+      border:0;
+      cursor:pointer;
+      font-weight:700;
+    }
+    .btn-outline{background:#1111; border:1px solid rgba(0,0,0,0.06)}
+    .btn-primary{background:var(--accent); color:white}
+
+    /* Cart badge */
+    .cart-btn{position:relative}
+    .badge{
+      position:absolute;
+      top:-8px; right:-8px;
+      background:#1f2937; color:white;
+      font-size:12px; padding:4px 7px; border-radius:999px;
+    }
+
+    /* Modal */
+    .modal-backdrop{
+      position:fixed; inset:0; background:rgba(2,6,23,0.45);
+      display:none; align-items:center; justify-content:center; z-index:60;
+    }
+    .modal{
+      background:white; padding:18px; border-radius:12px; width:92%; max-width:520px;
+      box-shadow:0 18px 44px rgba(2,6,23,0.2);
+    }
+    .modal h3{margin:0 0 12px 0}
+    .cart-list{display:flex; flex-direction:column; gap:10px; max-height:320px; overflow:auto}
+    .cart-item{display:flex; gap:10px; align-items:center; justify-content:space-between}
+    .cart-item .left{display:flex; gap:10px; align-items:center}
+    .cart-item img{width:56px; height:56px; object-fit:cover; border-radius:8px}
+
+    /* Responsive */
+    @media (max-width:1000px){ .grid{grid-template-columns:repeat(3,1fr)} }
+    @media (max-width:760px){
+      .container{padding:0 12px}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .hero{flex-direction:column; text-align:center}
+      nav{display:none}
+      .search{min-width:160px}
+    }
+    @media (max-width:420px){
+      .grid{grid-template-columns:1fr}
+      .logo{width:38px;height:38px}
+      .hero-text h1{font-size:20px}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="brand">
+        <div class="logo">BS</div>
+        <div>
+          <div style="font-weight:800">BestShoe</div>
+          <div style="font-size:12px;color:var(--muted)">Quality footwear delivered</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#men">Men</a>
+        <a href="#women">Women</a>
+        <a href="#kids">Kids</a>
+        <a href="#sale">Sale</a>
+      </nav>
+
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="#9CA3AF" stroke-width="2"/></svg>
+          <input id="searchInput" placeholder="Search shoes, e.g. 'sneakers'">
+        </div>
+
+        <button class="btn cart-btn" id="cartBtn" aria-label="Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6h15l-1.5 9h-12z" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1" fill="#111"/><circle cx="18" cy="20" r="1" fill="#111"/></svg>
+          <span class="badge" id="cartCount" style="display:none">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Step into comfort. Step with style.</h1>
+        <p>Explore our curated selection of shoes — from everyday sneakers to performance runners.</p>
+        <a class="cta" href="#products">Shop Now</a>
+      </div>
+      <div style="width:45%; min-width:220px;">
+        <img src="https://images.unsplash.com/photo-1600180758892-9d2e0b7304f5?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=7b9b0f7b9c1a8c1a1e2b0f6e1b2c3d4e" alt="shoes" style="width:100%; border-radius:12px; display:block; box-shadow: 0 12px 30px rgba(2,6,23,0.08)">
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div><strong id="resultCount">8</strong> products</div>
+      <div style="color:var(--muted)">Free shipping over ₹1499</div>
+    </div>
+
+    <section id="products" class="grid" aria-live="polite">
+      <!-- Product cards inserted by JS -->
+    </section>
+  </main>
+
+  <!-- Cart modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <h3 id="cartTitle">Your Cart</h3>
+      <div class="cart-list" id="cartList">
+        <!-- items -->
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px;">
+        <div style="font-weight:800">Total: <span id="cartTotal">₹0</span></div>
+        <div style="display:flex; gap:8px">
+          <button class="btn btn-outline" id="closeCart">Continue shopping</button>
+          <button class="btn btn-primary" id="checkoutBtn">Checkout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // Sample product data (you can replace images/values)
+    const products = [
+      { id:1, name:"Aero Runner Sneakers", price:2499, img:"https://images.unsplash.com/photo-1600180758892-9d2e0b7304f5?q=80&w=600&auto=format&fit=crop" },
+      { id:2, name:"Trail Grip Hiking", price:3999, img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=600&auto=format&fit=crop" },
+      { id:3, name:"Classic Leather Loafers", price:2299, img:"https://images.unsplash.com/photo-1520975665726-013f7b41f4c9?q=80&w=600&auto=format&fit=crop" },
+      { id:4, name:"Velvet Slip-ons", price:1799, img:"https://images.unsplash.com/photo-1612817151985-87a1c8b7f6b4?q=80&w=600&auto=format&fit=crop" },
+      { id:5, name:"SportPro Running", price:2999, img:"https://images.unsplash.com/photo-1595950656950-1d57f3d7c417?q=80&w=600&auto=format&fit=crop" },
+      { id:6, name:"Everyday Canvas White", price:1299, img:"https://images.unsplash.com/photo-1452195100486-9cc805987862?q=80&w=600&auto=format&fit=crop" },
+      { id:7, name:"Street High-top", price:2699, img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=600&auto=format&fit=crop" },
+      { id:8, name:"Kids Running Fun", price:999, img:"https://images.unsplash.com/photo-1616628180713-8d9a3b8823b6?q=80&w=600&auto=format&fit=crop" }
+    ];
+
+    // Render product cards
+    const grid = document.querySelector('.grid');
+    function renderProducts(list){
+      grid.innerHTML = '';
+      list.forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="thumb" style="background-image:url('${p.img}')"></div>
+          <div class="meta"><div class="title">${p.name}</div><div class="price">₹${p.price}</div></div>
+          <div class="desc">Comfort fit • Free returns • 30-day warranty</div>
+          <div class="actions">
+            <button class="btn btn-outline" data-id="${p.id}" onclick="viewDetails(${p.id})">View</button>
+            <button class="btn btn-primary" data-id="${p.id}" onclick="addToCart(${p.id})">Add to cart</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      document.getElementById('resultCount').textContent = list.length;
+    }
+
+    // Simple search filter
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = products.filter(p => p.name.toLowerCase().includes(q));
+      renderProducts(filtered);
+    });
+
+    // Cart logic (in-memory)
+    let cart = {}; // {productId: qty}
+    const cartCountEl = document.getElementById('cartCount');
+    const cartBtn = document.getElementById('cartBtn');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const cartList = document.getElementById('cartList');
+    const cartTotalEl = document.getElementById('cartTotal');
+
+    function updateCartBadge(){
+      const totalQty = Object.values(cart).reduce((s,n)=>s+n,0);
+      if(totalQty>0){ cartCountEl.style.display='inline-block'; cartCountEl.textContent=totalQty; }
+      else cartCountEl.style.display='none';
+    }
+
+    function addToCart(id){
+      cart[id] = (cart[id] || 0) + 1;
+      updateCartBadge();
+      // brief animation/feedback
+      const btn = event.currentTarget;
+      btn.textContent = 'Added';
+      setTimeout(()=> btn.textContent = 'Add to cart', 900);
+    }
+
+    function viewDetails(id){
+      const p = products.find(x=>x.id===id);
+      alert(p.name + "\\nPrice: ₹" + p.price + "\\nComfortable and stylish.");
+    }
+
+    cartBtn.addEventListener('click', ()=> {
+      openCart();
+    });
+
+    function openCart(){
+      renderCartItems();
+      modalBackdrop.style.display = 'flex';
+    }
+    document.getElementById('closeCart').addEventListener('click', ()=> modalBackdrop.style.display='none');
+    modalBackdrop.addEventListener('click', (e)=> { if(e.target===modalBackdrop) modalBackdrop.style.display='none'; });
+
+    function renderCartItems(){
+      cartList.innerHTML = '';
+      const entries = Object.entries(cart);
+      if(entries.length===0){
+        cartList.innerHTML = '<div style="color:var(--muted)">Your cart is empty. Add some shoes!</div>';
+        cartTotalEl.textContent = '₹0';
+        return;
+      }
+      let total = 0;
+      entries.forEach(([id, qty]) => {
+        const p = products.find(x => x.id == id);
+        const line = document.createElement('div');
+        line.className = 'cart-item';
+        line.innerHTML = `
+          <div class="left">
+            <img src="${p.img}" alt="${p.name}">
+            <div>
+              <div style="font-weight:800">${p.name}</div>
+              <div style="font-size:13px;color:var(--muted)">₹${p.price} × ${qty}</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center">
+            <button class="btn btn-outline" onclick="decrease(${id})">-</button>
+            <div style="min-width:26px; text-align:center">${qty}</div>
+            <button class="btn btn-outline" onclick="increase(${id})">+</button>
+          </div>
+        `;
+        cartList.appendChild(line);
+        total += p.price * qty;
+      });
+      cartTotalEl.textContent = '₹' + total;
+    }
+
+    function increase(id){ cart[id] = (cart[id]||0) + 1; updateCartBadge(); renderCartItems(); }
+    function decrease(id){
+      if(!cart[id]) return;
+      cart[id]--;
+      if(cart[id] <= 0) delete cart[id];
+      updateCartBadge(); renderCartItems();
+    }
+
+    document.getElementById('checkoutBtn').addEventListener('click', ()=> {
+      if(Object.keys(cart).length===0){ alert('Cart is empty'); return; }
+      // For demo: just show summary
+      alert('Checkout - Total ' + cartTotalEl.textContent + '\\nThank you for shopping with BestShoe!');
+      cart = {}; updateCartBadge(); renderCartItems(); modalBackdrop.style.display='none';
+    });
+
+    // initial render
+    renderProducts(products);
+  </script>
+</body>
+</html>
